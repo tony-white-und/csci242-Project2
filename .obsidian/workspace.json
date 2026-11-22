@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "README.md",
+                "file": "ReseachReport.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "README"
+              "title": "ReseachReport"
             }
           }
         ]
@@ -212,5 +212,8 @@
     }
   },
   "active": "a103b288acd0fdac",
-  "lastOpenFiles": []
+  "lastOpenFiles": [
+    "CSCI242 - Project 2.pdf",
+    "ReseachReport.md"
+  ]
 }
