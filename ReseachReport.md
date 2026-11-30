@@ -64,23 +64,23 @@ Iterative version:
 \begin{algorithmic}
 \PROCEDURE{heapify}{$A, i, n$}
     \WHILE{$i > 0$ \AND $A[i] < A[\lfloor (i - 1) / 2 \rfloor]$}
-        \STATE $\text{parent} = \lfloor (i - 1) / 2 \rfloor$
+        \STATE $\text{parent} \leftarrow \lfloor (i - 1) / 2 \rfloor$
         \STATE swap $A[i]$ with $A[\text{parent}]$
-        \STATE $i = \text{parent}$
+        \STATE $i \leftarrow \text{parent}$
     \ENDWHILE
     \WHILE{$2i + 1 < n$}
-        \STATE $\text{left} = 2i + 1$
-        \STATE $\text{right} = 2i + 2$
-        \STATE $\text{smallest} = i$
+        \STATE $\text{left} \leftarrow 2i + 1$
+        \STATE $\text{right} \leftarrow 2i + 2$
+        \STATE $\text{smallest} \leftarrow i$
         \IF{$A[\text{left}] < A[\text{smallest}]$}
-            \STATE $\text{smallest} = \text{left}$
+            \STATE $\text{smallest} \leftarrow \text{left}$
         \ENDIF
         \IF{$\text{right} < n$ \AND $A[\text{right}] < A[\text{smallest}]$}
-            \STATE $\text{smallest} = \text{right}$
+            \STATE $\text{smallest} \leftarrow \text{right}$
         \ENDIF
         \IF{$\text{smallest} \neq i$}
             \STATE swap $A[i]$ with $A[\text{smallest}]$
-            \STATE $i = \text{smallest}$
+            \STATE $i \leftarrow \text{smallest}$
         \ELSE
             \BREAK
         \ENDIF
@@ -96,18 +96,18 @@ Recursive version:
 \begin{algorithmic}
 \PROCEDURE{heapify}{$A, i, n$}
     \IF{$i > 0$ \AND $A[i] < A[\lfloor (i - 1) / 2 \rfloor]$}
-        \STATE $\text{parent} = \lfloor (i - 1) / 2 \rfloor$
+        \STATE $\text{parent} \leftarrow \lfloor (i - 1) / 2 \rfloor$
         \STATE swap $A[i]$ with $A[\text{parent}]$
         \STATE \CALL{heapify}{$A, \text{parent}, n$}
     \ELSE
-        \STATE $\text{left} = 2i + 1$
-        \STATE $\text{right} = 2i + 2$
-        \STATE $\text{smallest} = i$
+        \STATE $\text{left} \leftarrow 2i + 1$
+        \STATE $\text{right} \leftarrow 2i + 2$
+        \STATE $\text{smallest} \leftarrow i$
         \IF{$\text{left} < n$ \AND $A[\text{left}] < A[\text{smallest}]$}
-            \STATE $\text{smallest} = \text{left}$
+            \STATE $\text{smallest} \leftarrow \text{left}$
         \ENDIF
         \IF{$\text{right} < n$ \AND $A[\text{right}] < A[\text{smallest}]$}
-            \STATE $\text{smallest} = \text{right}$
+            \STATE $\text{smallest} \leftarrow \text{right}$
         \ENDIF
         \IF{$\text{smallest} \neq i$}
             \STATE swap $A[i]$ with $A[\text{smallest}]$
@@ -187,7 +187,7 @@ Popping the top-level element from the Binary Heap follows the following Algorit
         \RETURN $\text{null}$
     \ENDIF
     \STATE $\text{top} = A$
-    \STATE $A = A[\text{length}(A) - 1]$
+    \STATE $A \leftarrow A[\text{length}(A) - 1]$
     \STATE remove the last element from $A$
     \IF{$\text{length}(A) > 0$}
         \STATE \CALL{heapify}{$A, 0, \text{length}(A)$}
@@ -198,7 +198,7 @@ Popping the top-level element from the Binary Heap follows the following Algorit
 \end{algorithm}
 ```
 ### Binary Heap Peek Operation
-Requesting the top-level element from a Binary Heap will always be a maximum time-complecity of $O(1)$.  Of course, this depends on if using a Min-heap or a Max-heap property.  For instance, in teh case of a Min-heap Binary Heap, returning the value of the first element of the array, is all that's is required to return the minimum value in the heap.  This property of a Binary Heap makes it a great choice when choosing a data type for a Prioirity Queue Abstract Data Type.
+Requesting the top-level element from a Binary Heap will always be worst case time-complecity of $O(1)$.  Of course, this depends on if using a Min-heap or a Max-heap property.  For instance, in teh case of a Min-heap Binary Heap, returning the value of the first element of the array, is all that's is required to return the minimum value in the heap.  This property of a Binary Heap makes it a great choice when choosing a data type for a Prioirity Queue Abstract Data Type.
 
 
 
