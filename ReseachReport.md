@@ -57,9 +57,9 @@ The Binary Heap can easily be converted to an Array as follows:
 ### Maintaining the Heap Properties
 The key to maintaining a Binary Heap data structure properties is the $\text{heapify}$ algorithm. This algorithm can be implemented either iteratively or recursively, However, the HeapSort algorithim traditionally uses recursion. 
 
-The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e..g. an add or delete operation).  
+The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e..g. an add or delete operation).  Additionall, it can also be used when building a new Binary Heap from scratch.
 
-The $\text{heapify}$ algorithm is also used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted array into a Binary Heap data structure, it also then uses $\text{heapify}$ for the actual sorting operation, which I'll cover later.
+The $\text{heapify}$ algorithm is used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted array into a Binary Heap data structure (initially), it is then used over and over again for the actual sorting operation.
 ### Binary Heap `heapify` Algorithm
 <u>heapifiy Algorithm (iterative Min-heap)</u>
 1. **Move up while smaller than the parent** Repeat while i > 0 and A[i] is smaller than its parent index $((i - 1) // 2)$:
@@ -155,8 +155,8 @@ Steps:
 | *step2* | 2   | 5   | **4** | 10  | 8   | 8   | **6** | heapify                                      |
 
 ### Binary Heap `pop` Algorithm
-Popping the top-level element from the Binary Heap follows the following Algorithm <u>Binary Heap pop</u>:
-
+Popping the top-level element from the Binary Heap uses the following Algorithm:
+<u>Binary Heap pop</u>:
 1. If there are no items in the heap return a sentinel value `null`
 2. Save a copy of the current top-level element so that it can be returned later.
 3. Move the LAST element in the Binary Heap to the FIRST index.
@@ -239,7 +239,7 @@ Requesting the top-level element from a Binary Heap will always have a worst cas
 ```
 ## HeapSort
 
-Building off of the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the array to a Binary Heap.
+Building off the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the unsorted array to a Binary Heap.
 ### HeapSort `buildHeap` Algorithm
 <u>buildHeap</u>
 1. Find the index of the last non-leaf node: `start = floor(length(A) / 2) - 1`.
@@ -260,7 +260,7 @@ Building off of the Binary Heap Algorithms discussed above, HeapSort uses the sa
 \end{algorithm}
 ```
 
-Once the Binary Heap properties have been built with with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the first and calling $\text{heapify}$ from first to that item.
+Once the Binary Heap properties have been built with with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the top-level item and calling $\text{heapify}$ from first to that item.
 ### HeapSort `heapSort` Algorithm
 <u>HeapSort</u>
 1. **Call buildHeap on A**
