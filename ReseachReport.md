@@ -1,9 +1,9 @@
 # Heap Data Structure
-CSCI242 Fall 2026
+course: CSCI242 Fall 2026
 author: Tony White
 date: 2026-12-11
 ## Introduction
-The Heap data structure is a specific type of Binary Tree that conforms to one basic property: all children node values must be either less than (or greater than) their parent node value.   When all children values are less that their parent values, the structure is known as a **Max-heap**.  When the inverse is true, it is known as a **Min-heap**.
+The Heap data structure is a specific type of Tree data structure (or collection of Trees) that conforms to one basic property: all children node values in the Tree must be either less than (or greater than) their parent node value.   When all children values are less that their parent values, the structure is known as a **Max-heap**.  When the inverse is true, it is known as a **Min-heap**.
 
 A Binary Heap data structure is a specific type of Heap which must conform to two additional constraints:
 1. *Fixed Child Count* - each parent node will have **exactly two children**.
@@ -13,30 +13,30 @@ A Binary Heap data structure is a specific type of Heap which must conform to tw
     
 These constraints allow the Binary Heap to be represented/stored as an Array.
 
-Heaps can be used for a variety of purposes. Priority Queues for instance, commonly use Heaps as their underlying data structure due to the $O(logn)$ time complexity for both insertion/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array.
+Heaps can be used for a variety of purposes. Priority Queues for instance, commonly use Heaps as their underlying data structure due to the $O(logn)$ time complexity for push/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
 ## Many Types of Heaps
-While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there many other types of Heaps which are commonly used for various applications.   The following table lists a few examples, but is not a complete list of all Heap types.
+While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there many other types of Heaps which are commonly used for various applications.   The following table lists a few examples, but is not an exhaustive list of all Heap types.
 
-| Name            | Description                                                                                                                                                            |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| $n$-ary Heap    | Similar to a Binary Heap, except it increases the number of children of each parent to $n$ intead of just 2.  A Binary Heap can be described as a $2\text{-ary Heap}$. |
-| Fibbonacci Heap | Maintains a circular linked list of Heap trees and delays restructing those Heap Trees until min/max extraction.                                                       |
-| Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Binary Tree.                                                                 |
+| Name            | Description                                                                                                                                                                       |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| $d$-ary Heap    | Similar to a Binary Heap, except it increases the number of children of each parent to $d$ intead of only 2.  A Binary Heap can accurately be described as a $2\text{-ary Heap}$. |
+| Fibbonacci Heap | Maintains a circular linked list of Heap Trees and delays restructing those Heap Trees until min/max extraction.                                                                  |
+| Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Binary Tree.                                                                            |
 ## Real World Examples
 
-An intresting case study into the use of Heap data structures in industry practice is looking at the various implementations of the OSPF (Open Shortest Path First) routing protocol.  While a Heap data structure is not a requirement of the protocol's algorithm (Dijkstra's algorithm), there is a requirement for a **Priority Queue** Abstract Data Type (ADT), which makes using a Heap one of the preferred choices to use for this ADT.  
+An interesting case study into the use of Heap data structures in industry practice is looking at the various implementations of the OSPF (Open Shortest Path First) network routing protocol.  While a Heap data structure is not a requirement of the protocol's algorithm (Dijkstra's algorithm), there is a requirement for a **Priority Queue** Abstract Data Type (ADT).  Since the properties of Heaps make them ideal candidates for this ADT, they are the preferred choice of data sctructure for the algorithm.
 
 Interestingly, different developers have chosen a variety of Heap data structures to solve the same problem for the same algorithm:
 
-| Vendor/Project | Default OSPF Prioirty Queue Data Structure |
+| Vendor/Project | OSPF Prioirty Queue Data Structure         |
 | -------------- | ------------------------------------------ |
-| Cisco          | $4$-ary Heap                               |
-| HPE/Juniper    | Binary Heap                                |
-| BIRD           | Fibonacci Heap                             |
-| FRRouting      | Binary Heap                                |
-
+| OpenOSPFd      | Red Black Tree (not a Heap)[^1]            |
+| BIRD           | Fibonacci Heap[^2]                         |
+| FRRouting      | Binary Heap (Min-heap)[^3]                 |
+| Moy's ospfd    | Sorted Doubly Linked List (not a Heap)[^4] |
+While leading proprietary vendors such as Cisco, HPE, Nokia, and Arista keep their proprietary implementations a secret, it seems likely that many implement some variation of a d-ary Heap as their OSPF Priority Queue.  The reason for this is that dedicated networking devices typically have tight memory and CPU constraints combined with large topologies.  This makes d-ary Heaps a very good choice over other more CPU-hungry or memory-hungry data structures.
 ## Binary Heap in Detail
-As mentioned earlier, the constraints placed on a Binary Heap make the data stored within the data structure easily represented by an array.  Considering the following Binary Heap (Min-heap),
+As mentioned earlier, the constraints placed on a Binary Heap make the data stored within the data structure ideal for storing in an array.  Considering the following Binary Heap (Min-heap),
 ```mermaid
 flowchart TD
 1(2) --> 2 & 3
@@ -55,22 +55,22 @@ The Binary Heap can easily be converted to an Array as follows:
 | 2   | 5   | 6   | 10  | 8   | 14  |
 
 ### Maintaining the Heap Properties
-The key to maintaining a Binary Heap data structure is the $\text{heapify}$ algorithm. This algorithm can be implemented either iteratively or recursivey, However, the HeapSort algorithim traditionally uses recursion. 
+The key to maintaining a Binary Heap data structure properties is the $\text{heapify}$ algorithm. This algorithm can be implemented either iteratively or recursively, However, the HeapSort algorithim traditionally uses recursion. 
 
 The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e..g. an add or delete operation).  
 
-The $\text{heapify}$ algorithm is also used by the HeapSort algorithm to rearrange the elements of an exiting unsorted array into a Binary Heap which I'll cover later.
-##### Iterative heapify
+The $\text{heapify}$ algorithm is also used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted array into a Binary Heap data structure, it also then uses $\text{heapify}$ for the actual sorting operation, which I'll cover later.
+### Binary Heap `heapify` Algorithm
 <u>heapifiy Algorithm (iterative Min-heap)</u>
-1. **Sift up while smaller than the parent** Repeat while i > 0 and A[i] is smaller than its parent index $((i - 1) // 2)$:
+1. **Move up while smaller than the parent** Repeat while i > 0 and A[i] is smaller than its parent index $((i - 1) // 2)$:
     1. Swap A[i] with its A[parent].
     2. Update i to the parent index.
-2. **Sift down while larger than a child** Repeat while node i has at least a left child (2i + 1 < n):
+2. **Move down while larger than a child** Repeat while node i has at least a left child (2i + 1 < n):
     1. Set smallest = i, left = 2i + 1, and right = 2i + 2.
     2. If A[left] < A[smallest], update smallest = left.
     3. If right < n and A[right] < A[smallest], update smallest = right.
     4. If smallest ≠ i then swap A[i] with A[smallest]) and update i = smallest.
-    5. Otherwise, stop the loop because the Binary Heap property is restored.
+    5. Otherwise, stop the loop because the Binary Heap property has been restored.
 
 ```pseudo
 \begin{algorithm}
@@ -103,56 +103,15 @@ The $\text{heapify}$ algorithm is also used by the HeapSort algorithm to rearran
 \end{algorithmic}
 \end{algorithm}
 ```
-#### Recursive heapify
-<u>heapifiy Algorithm (recursive Min-heap)</u>
-1. **Check child against the parent**
-    1. If child is less than parent, swap value with its parent.
-    2. Recursively call heapify on the parent index (and stop here).
-2. **Find the smallest among node i and its children** Set smallest = i, and compute the left index (2i + 1) and right index (2i + 2).
-3. **Compare with the left child** If the left child exists and left child value is less than A[smallest], update smallest = left index.
-4. **Compare with the right child** If the right child exists and right child value < A[smallest], update smallest = right index.
-5. **Swap and recurse downward (if needed)** If smallest is not equal to i:
-    1. Swap A[i] with A[smallest]\.
-    2. Recursively call heapify on the smallest index to continue restoring the Binary Heap property.
 
-
-```pseudo
-\begin{algorithm}
-\caption{heapify (recursive Min-heap)}
-\begin{algorithmic}
-\PROCEDURE{heapify}{$A, i, n$}
-    \IF{$i > 0$ \AND $A[i] < A[(i - 1) // 2]$}
-        \STATE $\text{parent} \leftarrow (i - 1) // 2$
-        \STATE swap $A[i]$ with $A[\text{parent}]$
-        \STATE \CALL{heapify}{$A, \text{parent}, n$}
-    \ELSE
-        \STATE $\text{left} \leftarrow 2i + 1$
-        \STATE $\text{right} \leftarrow 2i + 2$
-        \STATE $\text{smallest} \leftarrow i$
-        \IF{$\text{left} < n$ \AND $A[\text{left}] < A[\text{smallest}]$}
-            \STATE $\text{smallest} \leftarrow \text{left}$
-        \ENDIF
-        \IF{$\text{right} < n$ \AND $A[\text{right}] < A[\text{smallest}]$}
-            \STATE $\text{smallest} \leftarrow \text{right}$
-        \ENDIF
-        \IF{$\text{smallest} \neq i$}
-            \STATE swap $A[i]$ with $A[\text{smallest}]$
-            \STATE \CALL{heapify}{$A, \text{smallest}, n$}
-        \ENDIF
-    \ENDIF
-\ENDPROCEDURE
-\end{algorithmic}
-\end{algorithm}
-
-```
-### Binary Heap Add Operation
+### Binary Heap `push` Algorithm
 When adding a new item to the Binary Heap, a new element is added to the end of the heap Array and the new value is stored there.  Next, the $\text{heapify}$ algorithm is called to restore the Binary Heap properties to the Array.
 
 ```pseudo
 \begin{algorithm}
-\caption{Binary Heap add}
+\caption{Binary Heap push}
 \begin{algorithmic}
-\PROCEDURE{add}{$A, x$}
+\PROCEDURE{push}{$A, x$}
     \STATE append $x$ to the end of $A$
     \STATE \CALL{heapify}{$A, \text{length}(A) - 1, \text{length}(A)$}
 \ENDPROCEDURE
@@ -195,7 +154,7 @@ Steps:
 | *step1* | 2   | 5   | 6     | 10  | 8   | 14  | **4** | store new value to the last element of array |
 | *step2* | 2   | 5   | **4** | 10  | 8   | 8   | **6** | heapify                                      |
 
-### Binary Heap Pop Operation
+### Binary Heap `pop` Algorithm
 Popping the top-level element from the Binary Heap follows the following Algorithm <u>Binary Heap pop</u>:
 
 1. If there are no items in the heap return a sentinel value `null`
@@ -263,11 +222,11 @@ flowchart TD
 6(14)
 top(return 2)
 ```
-### Binary Heap Peek Operation
+### Binary Heap `peek` Algorithm
 Requesting the top-level element from a Binary Heap will always have a worst case time-complecity of $O(1)$.  Of course, this depends on if using a Min-heap or a Max-heap property.  For instance, in the case of a Min-heap Binary Heap, returning the value of the first element of the array, is all that's is required to return the minimum value in the heap.  This property of a Binary Heap makes it an excellent choice when picking a data type for a Priority Queue since the peek operation is often used much more often that add/delete operations. 
 ```pseudo
 \begin{algorithm}
-\caption{peek}
+\caption{Binary Heap peek}
 \begin{algorithmic}
 \PROCEDURE{peek}{$A$}
     \IF{$\text{length}(A) == 0$}
@@ -278,10 +237,10 @@ Requesting the top-level element from a Binary Heap will always have a worst cas
 \end{algorithmic}
 \end{algorithm}
 ```
-## HeapSort Algorithm
+## HeapSort
 
 Building off of the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the array to a Binary Heap.
-
+### HeapSort `buildHeap` Algorithm
 <u>buildHeap</u>
 1. Find the index of the last non-leaf node: `start = floor(length(A) / 2) - 1`.
 2. Loop `i` backward from `start` down to `0`:
@@ -302,7 +261,7 @@ Building off of the Binary Heap Algorithms discussed above, HeapSort uses the sa
 ```
 
 Once the Binary Heap properties have been built with with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the first and calling $\text{heapify}$ from first to that item.
-
+### HeapSort `heapSort` Algorithm
 <u>HeapSort</u>
 1. **Call buildHeap on A**
 2. **Loop `end` backward from `n - 1` down to `1`**
@@ -326,7 +285,7 @@ Once the Binary Heap properties have been built with with $\text{buildHeap}$, we
 ```
 ## Time Complexity
 
-### heapify Time Complexity
+### Binary Heap`heapify` Time Complexity
 Since the $\text{heapify}$ algorithm is used by all of the above algorithms (except peek), solving the time-complexity of this algorithm is the key to understanding each of the others.
 
 Understanding the concept of the tree height $h$ of a Binary Heap makes solving time complexity easier to understand.  
@@ -397,10 +356,10 @@ $T(n) = floor(logn)$
 
 This shows heapify $O(logn)$ time complexity which makes finding the time function for the other algorithms simple.
 
-### Binary Heap add Time Complexity
+### Binary Heap `push` Time Complexity
 
 ```c
-bool add(int A[], int *n, int capacity, int x) {  // T(n)
+bool push(int A[], int *n, int capacity, int x) {  // T(n)
     if (*n >= capacity) {         // 1
         return false;             // 1
     }
@@ -414,8 +373,8 @@ bool add(int A[], int *n, int capacity, int x) {  // T(n)
 $T(n) = 1 + 1 + 1 + 1 + floor(logn) + 1$
 $T(n) = floor(logn)$
 
-This shows add has $O(logn)$ time complexity 
-### Binary Heap pop Time Complexity
+This shows `push` has $O(logn)$ time complexity 
+### Binary Heap `pop` Time Complexity
 ```c
 int pop(int A[], int *n) {        // T(n)
     if (*n <= 0) {                // 1
@@ -432,9 +391,9 @@ int pop(int A[], int *n) {        // T(n)
 ```
 $T(n) = 1 + 1 + 1 + 1 + 1 + 1 + floor(logn) + 1$
 $T(n) = floor(logn)$
-This shows pop has $O(logn)$ time complexity.
+This shows `pop` has $O(logn)$ time complexity.
 
-### Binary Heap peek Time Complexity
+### Binary Heap `peek` Time Complexity
 ```c
 int peek(int A[], int n) {        // T(n)
     if (n <= 0) {                 // 1
@@ -446,9 +405,9 @@ int peek(int A[], int n) {        // T(n)
 $T(n) = 3$
 Rule 1:
 $T(n) = 1$
-This shows that peek as $O(1)$ time complexity.
+This shows that `peek` as $O(1)$ time complexity.
 
-### buildHeap Time Complexity
+### HeapSort `buildHeap` Time Complexity
 ```c
 void buildHeap(int A[], int n) {             // T(n)
     for (int i = n / 2 - 1; i >= 0; i--) {   // (n / 2) + 1
@@ -464,7 +423,7 @@ Rule2:
 $T(n) = nlogn$
 This shows that buildHeap has $O(nlogn)$ time complexity.
 
-### heapSort Time Complexity
+### HeapSort `heapSort` Time Complexity
 
 ```c
 void heapSort(int A[], int n) {              // T(n)
@@ -488,3 +447,12 @@ $T(n) = nlogn$
 This shows that heapSort has a $O(nlogn)$ time complexity.
 ## Conclusion
 
+*!!!do this last!!!*
+
+[^1]: OpenBSD Project. *OpenOSPFd (`usr.sbin/ospfd/spf.c` and `usr.sbin/ospfd/ospfe.h`)*. Defines `RB_HEAD(cand_tree, vertex)` and `cand_cmp()` using BSD `<sys/tree.h>` macros (available at https://github.com/openbsd/src).
+
+[^2]: FRRouting Project. *FRRouting (`lib/pqueue.h`, `lib/pqueue.c`, and `ospfd/ospf_spf.c`)*. Implements an array-backed binary min-heap (`pqueue_enqueue()`, `pqueue_dequeue()`, `pqueue_update()`) for SPF candidate sorting (available at https://github.com/frrouting/frr). 
+
+[^3]: BIRD Project. *BIRD Internet Routing Daemon (`lib/fibo.h`, `lib/fibo.c`, and `proto/ospf/rt.c`)*. Implements a Fibonacci heap (`fib_init()`, `fib_insert()`, `fib_delete()`, `fib_get_min()`) for Dijkstra's SPF calculation (available at https://gitlab.nic.cz/labs/bird).
+
+[^4]: Moy, J. T. (2000). *OSPF Complete Implementation* (Ch. 3, "Data Structures: Priority Queues"). Addison-Wesley. Companion source code in `src/priq.h`, `src/priq.C`, and `src/spf.C` (archived at https://github.com/ghostonthewire/ospfci).
