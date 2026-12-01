@@ -77,8 +77,8 @@ The $\text{heapify}$ algorithm is also used by the HeapSort algorithm to rearran
 \caption{heapify (iterative Min-heap)}
 \begin{algorithmic}
 \PROCEDURE{heapify}{$A, i, n$}
-    \WHILE{$i > 0$ \AND $A[i] < A[\lfloor (i - 1) / 2 \rfloor]$}
-        \STATE $\text{parent} \leftarrow \lfloor (i - 1) / 2 \rfloor$
+    \WHILE{$i > 0$ \AND $A[i] < A[(i - 1) // 2]$}
+        \STATE $\text{parent} \leftarrow (i - 1) // 2$
         \STATE swap $A[i]$ with $A[\text{parent}]$
         \STATE $i \leftarrow \text{parent}$
     \ENDWHILE
@@ -121,8 +121,8 @@ The $\text{heapify}$ algorithm is also used by the HeapSort algorithm to rearran
 \caption{heapify (recursive Min-heap)}
 \begin{algorithmic}
 \PROCEDURE{heapify}{$A, i, n$}
-    \IF{$i > 0$ \AND $A[i] < A[\lfloor (i - 1) / 2 \rfloor]$}
-        \STATE $\text{parent} \leftarrow \lfloor (i - 1) / 2 \rfloor$
+    \IF{$i > 0$ \AND $A[i] < A[(i - 1) // 2]$}
+        \STATE $\text{parent} \leftarrow (i - 1) // 2$
         \STATE swap $A[i]$ with $A[\text{parent}]$
         \STATE \CALL{heapify}{$A, \text{parent}, n$}
     \ELSE
@@ -160,7 +160,7 @@ When adding a new item to the Binary Heap, a new element is added to the end of 
 \end{algorithm}
 ```
 
-Using this algorithm to continue our above example, we will add a new last element to the Binary Heap, then store the new value to that last element.  Next we call $\text{heapifyUp}$ to restore the Binary Heap property:
+Using this algorithm to continue our above example, we will add a new last element to the Binary Heap, then store the new value to that last element.  Next we call $\text{heapify}$ to restore the Binary Heap property:
 ```mermaid
 flowchart TD
 1(2) --> 2 & 3
@@ -250,7 +250,7 @@ flowchart TD
 7(removed)
 top(top=2)
 ```
-heapify() is called which swaps values 4 and 6
+heapify() is called which swaps values 4 and 6 and 2 (top) is returned
 ```mermaid
 flowchart TD
 1(4) --> 2 & 3
@@ -261,7 +261,7 @@ flowchart TD
 4(10)
 5(8)
 6(14)
-top(top=2)
+top(return 2)
 ```
 ### Binary Heap Peek Operation
 Requesting the top-level element from a Binary Heap will always have a worst case time-complecity of $O(1)$.  Of course, this depends on if using a Min-heap or a Max-heap property.  For instance, in the case of a Min-heap Binary Heap, returning the value of the first element of the array, is all that's is required to return the minimum value in the heap.  This property of a Binary Heap makes it an excellent choice when picking a data type for a Priority Queue since the peek operation is often used much more often that add/delete operations. 
@@ -278,15 +278,15 @@ Requesting the top-level element from a Binary Heap will always have a worst cas
 \end{algorithmic}
 \end{algorithm}
 ```
-
 ## HeapSort Algorithm
 
-Building off of the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children.
+Building off of the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the array to a Binary Heap.
 
 <u>buildHeap</u>
 1. Find the index of the last non-leaf node: `start = floor(length(A) / 2) - 1`.
 2. Loop `i` backward from `start` down to `0`:
     1. Call `heapify(A, i, length(A))`.
+
 ```pseudo
 \begin{algorithm}
 \caption{buildHeap}
@@ -301,14 +301,13 @@ Building off of the Binary Heap Algorithms discussed above, HeapSort uses the sa
 \end{algorithm}
 ```
 
-Once the Binary Heap properties have been built with with $\text{buildHeap}$ we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the first and calling $\text{heapify}$ from first to that item.
+Once the Binary Heap properties have been built with with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the first and calling $\text{heapify}$ from first to that item.
 
 <u>HeapSort</u>
 1. **Call buildHeap on A**
 2. **Loop `end` backward from `n - 1` down to `1`**
-    1. **Swap the root with the end of the unsorted heap** Swap `A[0]` with `A[end]`
+    1. **Swap the top-level item with end** Swap `A[0]` with `A[end]`
     2. **Restore the heap properties on the remaining elements** Call `heapify(A, 0, end)`
-3. **Once `end` reaches `0`, the entire array `A` is sorted in-place**
 
 ```pseudo
 \begin{algorithm}
@@ -325,6 +324,167 @@ Once the Binary Heap properties have been built with with $\text{buildHeap}$ we 
 \end{algorithmic}
 \end{algorithm}
 ```
+## Time Complexity
 
+### heapify Time Complexity
+Since the $\text{heapify}$ algorithm is used by all of the above algorithms (except peek), solving the time-complexity of this algorithm is the key to understanding each of the others.
+
+Understanding the concept of the tree height $h$ of a Binary Heap makes solving time complexity easier to understand.  
+Because each level of the Binary Heap is complete and we know each parent node has a max of 2 children, we can express the height with this inequality:
+$2^h <= n <= 2^{h -1}$
+This can be rewritten as:
+$h <= logn <= h - 1$
+Therefore, height can be defined in terms of n with the following formula:
+$h = floor(logn)$
+
+Also, when looking at the heapify algorithm, it's important to note that while it does have two loops, the are mutually exclusive.  This is because the element can only be either moved up (first loop) or moved down (second loop).
+
+```c
+void heapify(int A[], int i, int n) {          // T(n)
+    // moving up
+    while (i > 0 && A[i] < A[(i - 1) / 2]) {   // h + 1 (or 1)
+        int parent = (i - 1) / 2;              // h
+        int temp = A[i];                       // h
+        A[i] = A[parent];                      // h
+        A[parent] = temp;                      // h
+        i = parent;                            // h
+    }
+
+    // moving down
+    while (2 * i + 1 < n) {                    // h + 1 (or 1)
+        int left = 2 * i + 1;                  // h
+        int right = 2 * i + 2;                 // h
+        int smallest = i;                      // h
+
+        if (A[left] < A[smallest]) {           // h
+            smallest = left;                   // h
+        }
+        if (right < n && A[right] < A[smallest]) { // h
+            smallest = right;                  // h
+        }
+
+        if (smallest != i) {                   // h
+            int temp = A[i];                   // h
+            A[i] = A[smallest];                // h
+            A[smallest] = temp;                // h
+            i = smallest;                      // h
+        } else {
+            break;                             // 1
+        }
+    }
+}
+```
+
+Time function for moving up:
+$T(n) = (h + 1) + h + h + h + h + h$
+$T(n) = 6h + 1$
+Rule 1:
+$T(n) = 6h$
+Rule 2:
+$T(n) = h$
+Substitute h:
+$T(n) = floor(logn)$
+
+Time function for moving down:
+$T(n) = 1 + (h + 1) + h + h + h + h + h + h + h + h + h + h + h + h + h + 1$
+$T(n) = 13h + 3$
+Rule 1:
+$T(n) = 13h$
+Rule 2:
+$T(n) = h$
+Substitute h:
+$T(n) = floor(logn)$
+
+This shows heapify $O(logn)$ time complexity which makes finding the time function for the other algorithms simple.
+
+### Binary Heap add Time Complexity
+
+```c
+bool add(int A[], int *n, int capacity, int x) {  // T(n)
+    if (*n >= capacity) {         // 1
+        return false;             // 1
+    }
+
+    A[*n] = x;                    // 1
+    (*n)++;                       // 1
+    heapify(A, *n - 1, *n);       // floor(logn)
+    return true;                  // 1
+}
+```
+$T(n) = 1 + 1 + 1 + 1 + floor(logn) + 1$
+$T(n) = floor(logn)$
+
+This shows add has $O(logn)$ time complexity 
+### Binary Heap pop Time Complexity
+```c
+int pop(int A[], int *n) {        // T(n)
+    if (*n <= 0) {                // 1
+        return false;             // 1
+    }
+    int out = A[0];               // 1
+    A[0] = A[*n - 1];             // 1
+    (*n)--;                       // 1
+    if (*n > 0) {                 // 1
+        heapify(A, 0, *n);        // floor(logn)
+    }
+    return out;                   // 1
+}
+```
+$T(n) = 1 + 1 + 1 + 1 + 1 + 1 + floor(logn) + 1$
+$T(n) = floor(logn)$
+This shows pop has $O(logn)$ time complexity.
+
+### Binary Heap peek Time Complexity
+```c
+int peek(int A[], int n) {        // T(n)
+    if (n <= 0) {                 // 1
+        return false;             // 1
+    }
+    return A[0];                  // 1
+}
+```
+$T(n) = 3$
+Rule 1:
+$T(n) = 1$
+This shows that peek as $O(1)$ time complexity.
+
+### buildHeap Time Complexity
+```c
+void buildHeap(int A[], int n) {             // T(n)
+    for (int i = n / 2 - 1; i >= 0; i--) {   // (n / 2) + 1
+        heapify(A, i, n);                    // (n / 2) * floor(logn)
+    }
+}
+```
+$T(n) = (n/2) + 1 + (n/2) * floor(logn)$
+$T(n) = nlogn/2 + n/2 + 1$
+Rule1:
+$T(n) = nlogn/2$
+Rule2:
+$T(n) = nlogn$
+This shows that buildHeap has $O(nlogn)$ time complexity.
+
+### heapSort Time Complexity
+
+```c
+void heapSort(int A[], int n) {              // T(n)
+	buildHeap(A)                             // nlogn
+
+    for (int end = n - 1; end > 0; end--) {  // n
+        int temp = A[0];                     // n - 1
+        A[0] = A[end];                       // n - 1
+        A[end] = temp;                       // n - 1
+        heapify(A, 0, end);                  // n - 1 * floor(logn)
+    }
+}
+```
+$T(n) = nlogn + n + (n - 1) + (n - 1) + (n  - 1) + (n - 1) * floor(logn)$
+$T(n) = nlogn + 4n - 3 + nlogn + logn$
+$T(n) = 2nlogn + logn + 4n - 3$
+Rule 1:
+$T(n) = 2nlogn$
+Rule 2:
+$T(n) = nlogn$
+This shows that heapSort has a $O(nlogn)$ time complexity.
 ## Conclusion
 
