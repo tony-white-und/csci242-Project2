@@ -171,14 +171,14 @@ flowchart TD
 4(10)
 5(8)
 6(14)
-7(4\n<new>)
+7(4 new)
 
 ```
 ```mermaid
 flowchart TD
 1(2) --> 2 & 3
 2(5)
-3(4\n<new>)
+3(4 new)
 2 --> 4 & 5
 3 --> 6 & 7
 4(10)
@@ -247,8 +247,8 @@ flowchart TD
 4(10)
 5(8)
 6(14)
-7(<removed>)
-top(2<top>)
+7(removed)
+top(top=2)
 ```
 heapify() is called which swaps values 4 and 6
 ```mermaid
@@ -257,11 +257,11 @@ flowchart TD
 2(5)
 3(6)
 2 --> 4 & 5
-3 --> 6 & 7
+3 --> 6
 4(10)
 5(8)
 6(14)
-top(2<top>)
+top(top=2)
 ```
 ### Binary Heap Peek Operation
 Requesting the top-level element from a Binary Heap will always have a worst case time-complecity of $O(1)$.  Of course, this depends on if using a Min-heap or a Max-heap property.  For instance, in the case of a Min-heap Binary Heap, returning the value of the first element of the array, is all that's is required to return the minimum value in the heap.  This property of a Binary Heap makes it an excellent choice when picking a data type for a Priority Queue since the peek operation is often used much more often that add/delete operations. 
