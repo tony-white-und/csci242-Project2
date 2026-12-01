@@ -105,7 +105,7 @@ The $\text{heapify}$ algorithm is also used by the HeapSort algorithm to rearran
 ```
 #### Recursive heapify
 <u>heapifiy Algorithm (recursive Min-heap)</u>
-1. **Check child against the parent
+1. **Check child against the parent**
     1. If child is less than parent, swap value with its parent.
     2. Recursively call heapify on the parent index (and stop here).
 2. **Find the smallest among node i and its children** Set smallest = i, and compute the left index (2i + 1) and right index (2i + 2).
