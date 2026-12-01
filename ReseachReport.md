@@ -24,17 +24,19 @@ While this report focuses primarily on the Binary Heap data structure, it's wort
 | Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Binary Tree.                                                                            |
 ## Real World Examples
 
-An interesting case study into the use of Heap data structures in industry practice is looking at the various implementations of the OSPF (Open Shortest Path First) network routing protocol.  While a Heap data structure is not a requirement of the protocol's algorithm (Dijkstra's algorithm), there is a requirement for a **Priority Queue** Abstract Data Type (ADT).  Since the properties of Heaps make them ideal candidates for this ADT, they are the preferred choice of data sctructure for the algorithm.
+An interesting case study into the use of Heap data structures in industry practice is looking at the various implementations of the OSPF (Open Shortest Path First) network routing protocol.  While a Heap data structure is not a requirement of the protocol's Shortest Path First (SPF) algorithm (Dijkstra's algorithm[^6]), there is a requirement for a **Priority Queue** Abstract Data Type (ADT).  Since the properties of Heaps make them ideal candidates for this ADT, they are a common choice for the data structure used.
 
-Interestingly, different developers have chosen a variety of Heap data structures to solve the same problem for the same algorithm:
+Interestingly, different developers have chosen a variety of different data structures to solve the same problem for the same SPF algorithm:
 
-| Vendor/Project | OSPF Prioirty Queue Data Structure         |
-| -------------- | ------------------------------------------ |
-| OpenOSPFd      | Red Black Tree (not a Heap)[^1]            |
-| BIRD           | Fibonacci Heap[^2]                         |
-| FRRouting      | Binary Heap (Min-heap)[^3]                 |
-| Moy's ospfd    | Sorted Doubly Linked List (not a Heap)[^4] |
-While leading proprietary vendors such as Cisco, HPE, Nokia, and Arista keep their proprietary implementations a secret, it seems likely that many implement some variation of a d-ary Heap as their OSPF Priority Queue.  The reason for this is that dedicated networking devices typically have tight memory and CPU constraints combined with large topologies.  This makes d-ary Heaps a very good choice over other more CPU-hungry or memory-hungry data structures.
+| OSPF Project | OSPF Prioirty Queue Data Structure |
+| ------------ | ---------------------------------- |
+| OpenOSPFd    | Red Black Tree[^1]                 |
+| BIRD         | **Fibonacci Heap**[^2]             |
+| FRRouting    | **Binary Heap (Min-heap)**[^3]     |
+| Moy's ospfd  | Sorted Doubly Linked List[^4]      |
+| XORP         | Red Black Tree[^5]                 |
+While leading proprietary vendors of networking devices such as Cisco, HPE, Nokia, and Arista keep their proprietary Prioity Queue implementations a secret, it seems likely that many use some variation of a d-ary Heap as their OSPF Priority Queue.  The reason for this is that dedicated networking devices typically have tight memory and CPU constraints and are used in in large network topologies.  This makes d-ary Heaps a very good choice over other more CPU-hungry or memory-hungry data structure algorithms.
+
 ## Binary Heap in Detail
 As mentioned earlier, the constraints placed on a Binary Heap make the data stored within the data structure ideal for storing in an array.  Considering the following Binary Heap (Min-heap),
 ```mermaid
@@ -456,3 +458,9 @@ This shows that heapSort has a $O(nlogn)$ time complexity.
 [^3]: BIRD Project. *BIRD Internet Routing Daemon (`lib/fibo.h`, `lib/fibo.c`, and `proto/ospf/rt.c`)*. Implements a Fibonacci heap (`fib_init()`, `fib_insert()`, `fib_delete()`, `fib_get_min()`) for Dijkstra's SPF calculation (available at https://gitlab.nic.cz/labs/bird).
 
 [^4]: Moy, J. T. (2000). *OSPF Complete Implementation* (Ch. 3, "Data Structures: Priority Queues"). Addison-Wesley. Companion source code in `src/priq.h`, `src/priq.C`, and `src/spf.C` (archived at https://github.com/ghostonthewire/ospfci).
+
+
+[^5]: XORP Routing Protocol Suite, `xorp/libproto/spt.hh` (`PriorityQueue` class using `std::set` which is typically a Red Black Tree), [GitHub Repository](https://github.com/greearb/xorp.ct/blob/master/xorp/libproto/spt.hh).
+
+
+[^6]: Defined for OSPFv2 in J. Moy, *OSPF Version 2*, [RFC 2328](https://www.rfc-editor.org/rfc/rfc2328.html) (1998), based on E. W. Dijkstra, "A note on two problems in connexion with graphs," *Numerische Mathematik*, vol. 1, pp. 269–271 (1959).
