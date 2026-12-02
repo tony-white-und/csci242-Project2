@@ -56,12 +56,12 @@ The Binary Heap can easily be converted to an Array as follows:
 | --- | --- | --- | --- | --- | --- |
 | 2   | 5   | 6   | 10  | 8   | 14  |
 
-### Maintaining the Heap Properties
+### Maintaining the Properties of a Binary Heap
 The key to maintaining a Binary Heap data structure properties is the $\text{heapify}$ algorithm. This algorithm can be implemented either iteratively or recursively, However, the HeapSort algorithim traditionally uses recursion. 
 
-The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e..g. an add or delete operation).  Additionall, it can also be used when building a new Binary Heap from scratch.
+The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e..g. an add or delete operation).  Additionally, it can also be used as part of the procedure of building a new Binary Heap out of an unsorted Array.
 
-The $\text{heapify}$ algorithm is used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted array into a Binary Heap data structure (initially), it is then used over and over again for the actual sorting operation.
+The $\text{heapify}$ algorithm is used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted Array into a Binary Heap data structure (initially), it is then used over and over again for the actual sorting operation.
 ### Binary Heap `heapify` Algorithm
 <u>heapifiy Algorithm (iterative Min-heap)</u>
 1. **Move up while smaller than the parent** Repeat while i > 0 and A[i] is smaller than its parent index $((i - 1) // 2)$:
@@ -121,7 +121,7 @@ When adding a new item to the Binary Heap, a new element is added to the end of 
 \end{algorithm}
 ```
 
-Using this algorithm to continue our above example, we will add a new last element to the Binary Heap, then store the new value to that last element.  Next we call $\text{heapify}$ to restore the Binary Heap property:
+Using this algorithm to continue our above example, we will add a new last element to the Binary Heap, then store the new value to that last element.  
 ```mermaid
 flowchart TD
 1(2) --> 2 & 3
@@ -133,8 +133,9 @@ flowchart TD
 5(8)
 6(14)
 7(4 new)
-
 ```
+Next we call $\text{heapify}$ to restore the Binary Heap property:
+
 ```mermaid
 flowchart TD
 1(2) --> 2 & 3
@@ -152,7 +153,7 @@ Steps:
 
 | Step    | 0   | 1   | 2     | 3   | 4   | 5   | 6     | Operation                                    |
 | ------- | --- | --- | ----- | --- | --- | --- | ----- | -------------------------------------------- |
-| *step0* | 2   | 5   | 6     | 10  | 8   | 14  | NULL  | add element to array                         |
+| *step0* | 2   | 5   | 6     | 10  | 8   | 14  | NULL  | add an empty element to the array            |
 | *step1* | 2   | 5   | 6     | 10  | 8   | 14  | **4** | store new value to the last element of array |
 | *step2* | 2   | 5   | **4** | 10  | 8   | 8   | **6** | heapify                                      |
 
@@ -241,7 +242,7 @@ Requesting the top-level element from a Binary Heap will always have a worst cas
 ```
 ## HeapSort
 
-Building off the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the unsorted array to a Binary Heap.
+Building off the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the unsorted array into a Binary Heap.
 ### HeapSort `buildHeap` Algorithm
 <u>buildHeap</u>
 1. Find the index of the last non-leaf node: `start = floor(length(A) / 2) - 1`.
@@ -262,7 +263,7 @@ Building off the Binary Heap Algorithms discussed above, HeapSort uses the same 
 \end{algorithm}
 ```
 
-Once the Binary Heap properties have been built with with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the top-level item and calling $\text{heapify}$ from first to that item.
+Once the Binary Heap properties have been built with with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the top-level item and calling $\text{heapify}$ from first to that item.   At each iteration we are essentially reducing the heap size by 1 as we store the lowsest value just past the boundary of the "new" heap.
 ### HeapSort `heapSort` Algorithm
 <u>HeapSort</u>
 1. **Call buildHeap on A**
@@ -285,20 +286,54 @@ Once the Binary Heap properties have been built with with $\text{buildHeap}$, we
 \end{algorithmic}
 \end{algorithm}
 ```
+
+Again continuing the above example which already has the Binary Heap Min-heap poperty:
+```mermaid
+flowchart TD
+1(4) --> 2 & 3
+2(5)
+3(6)
+2 --> 4 & 5
+3 --> 6
+4(10)
+5(8)
+6(14)
+```
+
+Represented as and Array:
+
+| Operation                     |   0    |   1    |   2    |   3   |   4    |   5   |
+| :---------------------------- | :----: | :----: | :----: | :---: | :----: | :---: |
+| initial state                 |   4    |   5    |   6    |  10   |   8    |  14   |
+| 1st swap                      | **14** |   5    |   6    |  10   |   8    | **4** |
+| `heapify(A, 0, 5)` *(loop 1)* | **5**  | **14** |   6    |  10   |   8    | ==4== |
+| `heapify(A, 0, 5)` *(loop 2)* |   5    | **8**  |   6    |  10   | **14** | ==4== |
+| 2nd swap                      | **14** |   8    |   6    |  10   | **5**  | ==4== |
+| `heapify(A, 0, 4)`            | **6**  |   8    | **14** |  10   | ==5==  | ==4== |
+| 3rd swap                      | **10** |   8    |   14   | **6** | ==5==  | ==4== |
+| `heapify(A, 0, 3)`            | **8**  | **10** |   14   | ==6== | ==5==  | ==4== |
+| 4th swap                      | **14** |   10   | **8**  | ==6== | ==5==  | ==4== |
+| `heapify(A, 0, 2)`            | **10** | **14** | ==8==  | ==6== | ==5==  | ==4== |
+| 5th swap                      | **14** | **10** | ==8==  | ==6== | ==5==  | ==4== |
+| `heapify(A, 0, 1)`            |   14   | ==10== | ==8==  | ==6== | ==5==  | ==4== |
+| final state                   | ==14== | ==10== | ==8==  | ==6== | ==5==  | ==4== |
+
+It may be a bit counter-intuitive that a Min-heap sorts in descending order, but because a min-heap keeps the lowest value at the root (`A[0]`) and we shrink the heap from the back on every iteration, the smallest values end up at the end of the array. If we used a Max-heap instead, we would end up with an ascending-order sorted array.
+
 ## Time Complexity
 
-### Binary Heap`heapify` Time Complexity
+### Binary Heap `heapify` Time Complexity
 Since the $\text{heapify}$ algorithm is used by all of the above algorithms (except peek), solving the time-complexity of this algorithm is the key to understanding each of the others.
 
 Understanding the concept of the tree height $h$ of a Binary Heap makes solving time complexity easier to understand.  
 Because each level of the Binary Heap is complete and we know each parent node has a max of 2 children, we can express the height with this inequality:
-$2^h <= n <= 2^{h -1}$
+$2^h \le n \le 2^{h + 1}$
 This can be rewritten as:
-$h <= logn <= h - 1$
+$h \le logn \le h + 1$
 Therefore, height can be defined in terms of n with the following formula:
 $h = floor(logn)$
 
-Also, when looking at the heapify algorithm, it's important to note that while it does have two loops, the are mutually exclusive.  This is because the element can only be either moved up (first loop) or moved down (second loop).
+Also, when looking at the heapify algorithm, it's important to note that while it does have two loops, they are mutually exclusive.  This is because the element can only be either moved up (first loop) or moved down (second loop), not both.
 
 ```c
 void heapify(int A[], int i, int n) {          // T(n)
@@ -356,14 +391,14 @@ $T(n) = h$
 Substitute h:
 $T(n) = floor(logn)$
 
-This shows heapify $O(logn)$ time complexity which makes finding the time function for the other algorithms simple.
+This shows heapify has $O(logn)$ time complexity which makes finding the time function for the other algorithms simple.
 
 ### Binary Heap `push` Time Complexity
 
 ```c
 bool push(int A[], int *n, int capacity, int x) {  // T(n)
     if (*n >= capacity) {         // 1
-        return false;             // 1
+        return false;             // 0$
     }
 
     A[*n] = x;                    // 1
@@ -372,7 +407,9 @@ bool push(int A[], int *n, int capacity, int x) {  // T(n)
     return true;                  // 1
 }
 ```
-$T(n) = 1 + 1 + 1 + 1 + floor(logn) + 1$
+$T(n) = 1 + 1 + 1 + 0 + floor(logn) + 1$
+$T(n)  = floor(logn) + 4$
+Rule 1:
 $T(n) = floor(logn)$
 
 This shows `push` has $O(logn)$ time complexity 
@@ -405,10 +442,9 @@ int peek(int A[], int n) {        // T(n)
 }
 ```
 $T(n) = 3$
-Rule 1:
+Rule 2:
 $T(n) = 1$
-This shows that `peek` as $O(1)$ time complexity.
-
+This shows that `peek` has $O(1)$ time complexity.
 ### HeapSort `buildHeap` Time Complexity
 ```c
 void buildHeap(int A[], int n) {             // T(n)
@@ -435,13 +471,13 @@ void heapSort(int A[], int n) {              // T(n)
         int temp = A[0];                     // n - 1
         A[0] = A[end];                       // n - 1
         A[end] = temp;                       // n - 1
-        heapify(A, 0, end);                  // n - 1 * floor(logn)
+        heapify(A, 0, end);                  // (n - 1) * floor(logn)
     }
 }
 ```
 $T(n) = nlogn + n + (n - 1) + (n - 1) + (n  - 1) + (n - 1) * floor(logn)$
-$T(n) = nlogn + 4n - 3 + nlogn + logn$
-$T(n) = 2nlogn + logn + 4n - 3$
+$T(n) = nlogn + 4n - 3 + nlogn - logn$
+$T(n) = 2nlogn - logn + 4n - 3$
 Rule 1:
 $T(n) = 2nlogn$
 Rule 2:
@@ -459,8 +495,6 @@ This shows that heapSort has a $O(nlogn)$ time complexity.
 
 [^4]: Moy, J. T. (2000). *OSPF Complete Implementation* (Ch. 3, "Data Structures: Priority Queues"). Addison-Wesley. Companion source code in `src/priq.h`, `src/priq.C`, and `src/spf.C` (archived at https://github.com/ghostonthewire/ospfci).
 
-
 [^5]: XORP Routing Protocol Suite, `xorp/libproto/spt.hh` (`PriorityQueue` class using `std::set` which is typically a Red Black Tree), [GitHub Repository](https://github.com/greearb/xorp.ct/blob/master/xorp/libproto/spt.hh).
-
 
 [^6]: Defined for OSPFv2 in J. Moy, *OSPF Version 2*, [RFC 2328](https://www.rfc-editor.org/rfc/rfc2328.html) (1998), based on E. W. Dijkstra, "A note on two problems in connexion with graphs," *Numerische Mathematik*, vol. 1, pp. 269–271 (1959).
