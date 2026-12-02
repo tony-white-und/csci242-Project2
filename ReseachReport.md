@@ -399,7 +399,7 @@ This shows heapify has $O(logn)$ time complexity which makes finding the time fu
 ```c
 bool push(int A[], int *n, int capacity, int x) {  // T(n)
     if (*n >= capacity) {         // 1
-        return false;             // 0$
+        return false;             // 0
     }
 
     A[*n] = x;                    // 1
