@@ -35,6 +35,7 @@ Interestingly, different developers have chosen a variety of different data stru
 | FRRouting    | **Binary Heap (Min-heap)**[^3]     |
 | Moy's ospfd  | Sorted Doubly Linked List[^4]      |
 | XORP         | Red Black Tree[^5]                 |
+
 While leading proprietary vendors of networking devices such as Cisco, HPE, Nokia, and Arista keep their proprietary Prioity Queue implementations a secret, it seems likely that many use some variation of a d-ary Heap as their OSPF Priority Queue.  The reason for this is that dedicated networking devices typically have tight memory and CPU constraints and are used in in large network topologies.  This makes d-ary Heaps a very good choice over other more CPU-hungry or memory-hungry data structure algorithms.
 
 ## Binary Heap in Detail
