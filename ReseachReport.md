@@ -157,7 +157,7 @@ Steps:
 | ------- | --- | --- | ----- | --- | --- | --- | ----- | -------------------------------------------- |
 | *step0* | 2   | 5   | 6     | 10  | 8   | 14  | NULL  | add an empty element to the array            |
 | *step1* | 2   | 5   | 6     | 10  | 8   | 14  | **4** | store new value to the last element of array |
-| *step2* | 2   | 5   | **4** | 10  | 8   | 8   | **6** | heapify                                      |
+| *step2* | 2   | 5   | **4** | 10  | 8   | 14  | **6** | heapify                                      |
 
 ### Binary Heap `pop` Algorithm
 Popping the top-level element from the Binary Heap uses the following Algorithm:
@@ -487,13 +487,17 @@ $T(n) = nlogn$
 This shows that heapSort has a $O(nlogn)$ time complexity.
 ## Conclusion
 
+The Heap data structure and specifically the Binary Heap is a foundational tool in computer science.  This is due to both its structural simplicity and predictable performance. By enforcing the heap property alongside completeness and a maximum of two children per node, a Binary Heap eliminates the memory overhead of explicit node pointers and maps directly into a simpler Array data structure.
+
+Through the heapify operation, which runs in \(O(\log n)\) time proportional to the height of the tree, Binary Heaps have efficient \(O(\log n)\) insertions and extractions alongside O(1) top-level lookups. These guarantees make them an excellent choice when implementing Priority Queues, as seen in real-world network routing protocols like OSPF, as well as the foundation for the in-place \(O(n \log n)\) HeapSort algorithm. While specialized variants such as Fibonacci, Pairing, and d-ary Heaps offer advantageous trade-offs for pointer-heavy or hardware-constrained workloads, the Binary Heap remains one of the most versatile and cache-friendly data structures in software engineering.
 
 
 [^1]: OpenBSD Project. *OpenOSPFd (`usr.sbin/ospfd/spf.c` and `usr.sbin/ospfd/ospfe.h`)*. Defines `RB_HEAD(cand_tree, vertex)` and `cand_cmp()` using BSD `<sys/tree.h>` macros (available at https://github.com/openbsd/src).
 
-[^2]: FRRouting Project. *FRRouting (`lib/pqueue.h`, `lib/pqueue.c`, and `ospfd/ospf_spf.c`)*. Implements an array-backed binary min-heap (`pqueue_enqueue()`, `pqueue_dequeue()`, `pqueue_update()`) for SPF candidate sorting (available at https://github.com/frrouting/frr). 
+[^2]: BIRD Project. *BIRD Internet Routing Daemon (`lib/fibo.h`, `lib/fibo.c`, and `proto/ospf/rt.c`)*. Implements a Fibonacci heap (`fib_init()`, `fib_insert()`, `fib_delete()`, `fib_get_min()`) for Dijkstra's SPF calculation (available at https://gitlab.nic.cz/labs/bird).
 
-[^3]: BIRD Project. *BIRD Internet Routing Daemon (`lib/fibo.h`, `lib/fibo.c`, and `proto/ospf/rt.c`)*. Implements a Fibonacci heap (`fib_init()`, `fib_insert()`, `fib_delete()`, `fib_get_min()`) for Dijkstra's SPF calculation (available at https://gitlab.nic.cz/labs/bird).
+[^3]: FRRouting Project. *FRRouting (`lib/pqueue.h`, `lib/pqueue.c`, and `ospfd/ospf_spf.c`)*. Implements an array-backed binary min-heap (`pqueue_enqueue()`, `pqueue_dequeue()`, `pqueue_update()`) for SPF candidate sorting (available at https://github.com/frrouting/frr). 
+
 
 [^4]: Moy, J. T. (2000). *OSPF Complete Implementation* (Ch. 3, "Data Structures: Priority Queues"). Addison-Wesley. Companion source code in `src/priq.h`, `src/priq.C`, and `src/spf.C` (archived at https://github.com/ghostonthewire/ospfci).
 
