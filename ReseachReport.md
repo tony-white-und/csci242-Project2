@@ -6,37 +6,38 @@ date: 2026-12-11
 The Heap data structure is a specific type of Tree data structure (or collection of Trees) that conforms to one basic property: all children node values in the Tree must be either less than (or greater than) their parent node value.   When all children values are less that their parent values, the structure is known as a **Max-heap**.  When the inverse is true, it is known as a **Min-heap**.
 
 A Binary Heap data structure is a specific type of Heap which must conform to two additional constraints:
-1. *Fixed Child Count* - each parent node will have **exactly two children**.
+1. *Fixed Child Count* - each parent node will have **at most two children**.
 2. *Completeness* 
     1. All levels of the tree must be filled (except potentially the final level).
     2. Nodes on the final level will be filled from left-to-right, with no gaps.
     
-These constraints allow the Binary Heap to be represented/stored as an Array.
+These constraints allow the Binary Heap to be easily represented/stored as an Array.
 
-Heaps can be used for a variety of purposes. Priority Queues for instance, commonly use Heaps as their underlying data structure due to the $O(logn)$ time complexity for push/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
-## Many Types of Heaps
-While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there many other types of Heaps which are commonly used for various applications.   The following table lists a few examples, but is not an exhaustive list of all Heap types.
+Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) know as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
+## The Many Types of Heaps
+While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there many other types of Heaps which are commonly used for various applications.   The following table lists a few examples of other Heap types, but is not an exhaustive list:
 
 | Name            | Description                                                                                                                                                                       |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | $d$-ary Heap    | Similar to a Binary Heap, except it increases the number of children of each parent to $d$ intead of only 2.  A Binary Heap can accurately be described as a $2\text{-ary Heap}$. |
-| Fibbonacci Heap | Maintains a circular linked list of Heap Trees and delays restructing those Heap Trees until min/max extraction.                                                                  |
-| Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Binary Tree.                                                                            |
-## Real World Examples
+| Fibbonacci Heap | Maintains a collection of Heap Trees (e.g. a circular linked list of Heap Trees) and delays consodiation of those Heap Trees until the event of a min (or max) extraction.        |
+| Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Tree.                                                                                   |
 
-An interesting case study into the use of Heap data structures in industry practice is looking at the various implementations of the OSPF (Open Shortest Path First) network routing protocol.  While a Heap data structure is not a requirement of the protocol's Shortest Path First (SPF) algorithm (Dijkstra's algorithm[^6]), there is a requirement for a **Priority Queue** Abstract Data Type (ADT).  Since the properties of Heaps make them ideal candidates for this ADT, they are a common choice for the data structure used.
+Real World Examples
 
-Interestingly, different developers have chosen a variety of different data structures to solve the same problem for the same SPF algorithm:
+An interesting case study in the use of Heap data structures in industry practice involves examining various implementations of the OSPF (Open Shortest Path First) network routing protocol. While a Heap is not strictly required by the protocol's Shortest Path First (SPF) algorithm (Dijkstra's algorithm[^6]), the algorithm does require a **Priority Queue** Abstract Data Type (ADT). Because the properties of Heaps make them ideal candidates for this ADT, they are a common choice for the underlying data structure.
 
-| OSPF Project | OSPF Prioirty Queue Data Structure |
-| ------------ | ---------------------------------- |
-| OpenOSPFd    | Red Black Tree[^1]                 |
-| BIRD         | **Fibonacci Heap**[^2]             |
-| FRRouting    | **Binary Heap (Min-heap)**[^3]     |
-| Moy's ospfd  | Sorted Doubly Linked List[^4]      |
-| XORP         | Red Black Tree[^5]                 |
+Interestingly, different developers have chosen a variety of data structures to solve the exact same problem for the SPF algorithm:
 
-While leading proprietary vendors of networking devices such as Cisco, HPE, Nokia, and Arista keep their proprietary Prioity Queue implementations a secret, it seems likely that many use some variation of a d-ary Heap as their OSPF Priority Queue.  The reason for this is that dedicated networking devices typically have tight memory and CPU constraints and are used in in large network topologies.  This makes d-ary Heaps a very good choice over other more CPU-hungry or memory-hungry data structure algorithms.
+| OSPF Project    | OSPF Priority Queue Data Structure |
+| --------------- | ---------------------------------- |
+| **OpenOSPFd**   | Red-Black Tree[^1]                 |
+| **BIRD**        | **Fibonacci Heap**[^2]             |
+| **FRRouting**   | **Binary Heap (Min-heap)**[^3]     |
+| **Moy's ospfd** | Sorted Doubly Linked List[^4]      |
+| **XORP**        | Red-Black Tree[^5]                 |
+
+While leading networking vendors such as Cisco, HPE, Nokia, and Arista keep their proprietary Priority Queue implementations confidential, it is likely that many rely on a variation of a \(d\)-ary Heap. Dedicated networking hardware typically operates under tight memory and CPU constraints while managing large network topologies. Because \(d\)-ary Heaps are array-based—avoiding pointer overhead and improving CPU cache locality—they offer significant performance and memory advantages over pointer-heavy alternatives like Fibonacci Heaps or Red-Black Trees.
 
 ## Binary Heap in Detail
 As mentioned earlier, the constraints placed on a Binary Heap make the data stored within the data structure ideal for storing in an array.  Considering the following Binary Heap (Min-heap),
@@ -486,7 +487,7 @@ $T(n) = nlogn$
 This shows that heapSort has a $O(nlogn)$ time complexity.
 ## Conclusion
 
-*!!!do this last!!!*
+
 
 [^1]: OpenBSD Project. *OpenOSPFd (`usr.sbin/ospfd/spf.c` and `usr.sbin/ospfd/ospfe.h`)*. Defines `RB_HEAD(cand_tree, vertex)` and `cand_cmp()` using BSD `<sys/tree.h>` macros (available at https://github.com/openbsd/src).
 
