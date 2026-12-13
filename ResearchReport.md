@@ -13,7 +13,7 @@ A Binary Heap data structure is a specific type of Heap which must conform to tw
     
 These constraints allow the Binary Heap to be easily represented/stored as an Array.
 
-Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) known as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop operations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
+Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) known as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop operations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an existing array with $O(nlogn)$ time complexity.
 ## The Many Types of Heaps
 While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there are many other types of Heaps which are commonly used for various applications.   The following table lists a few examples of other Heap types, but is not an exhaustive list:
 
@@ -63,7 +63,7 @@ The key to maintaining a Binary Heap data structure properties is the $\text{hea
 
 The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e.g. an add or delete operation).  Additionally, it can also be used as part of the procedure of building a new Binary Heap out of an unsorted Array.
 
-The $\text{heapify}$ algorithm is used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted Array into a Binary Heap data structure (initially), it is then used over and over again for the actual sorting operation.
+The $\text{heapify}$ algorithm is used by the HeapSort algorithm to not only rearrange the elements of an existing unsorted Array into a Binary Heap data structure (initially), it is then used over and over again for the actual sorting operation.
 ### Binary Heap `heapify` Algorithm
 <u>heapify Algorithm (iterative Min-heap)</u>
 1. **Move up while smaller than the parent** Repeat while i > 0 and A[i] is smaller than its parent index $((i - 1) // 2)$:
