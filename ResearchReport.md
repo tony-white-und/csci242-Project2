@@ -329,7 +329,9 @@ Since the $\text{heapify}$ algorithm is used by all of the above algorithms (exc
 
 Understanding the concept of the tree height $h$ of a Binary Heap makes solving time complexity easier to understand.  
 Because each level of the Binary Heap is complete and we know each parent node has a max of 2 children, we can express the height with this inequality:
-$2^h \le n \le 2^{h + 1}$
+
+$2^h \le n < 2^{h + 1}$
+
 This can be rewritten as:
 $h \le logn \le h + 1$
 Therefore, height can be defined in terms of n with the following formula:
