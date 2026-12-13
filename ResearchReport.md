@@ -20,7 +20,7 @@ While this report focuses primarily on the Binary Heap data structure, it's wort
 | Name            | Description                                                                                                                                                                       |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | $d$-ary Heap    | Similar to a Binary Heap, except it increases the number of children of each parent to $d$ intead of only 2.  A Binary Heap can accurately be described as a $2\text{-ary Heap}$. |
-| Fibbonacci Heap | Maintains a collection of Heap Trees (e.g. a circular linked list of Heap Trees) and delays consodiation of those Heap Trees until the event of a min (or max) extraction.        |
+| Fibbonacci Heap | Maintains a collection of Heap Trees (e.g. a circular linked list of Heap Trees) and delays consolidiation of those Heap Trees until the event of a min (or max) extraction.      |
 | Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Tree.                                                                                   |
 
 Real World Examples
