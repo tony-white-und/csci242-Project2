@@ -13,7 +13,7 @@ A Binary Heap data structure is a specific type of Heap which must conform to tw
     
 These constraints allow the Binary Heap to be easily represented/stored as an Array.
 
-Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) know as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
+Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) known as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
 ## The Many Types of Heaps
 While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there are many other types of Heaps which are commonly used for various applications.   The following table lists a few examples of other Heap types, but is not an exhaustive list:
 
@@ -37,7 +37,7 @@ Interestingly, different developers have chosen a variety of data structures to 
 | **Moy's ospfd** | Sorted Doubly Linked List[^4]      |
 | **XORP**        | Red-Black Tree[^5]                 |
 
-While leading networking vendors such as Cisco, HPE, Nokia, and Arista keep their proprietary Priority Queue implementations confidential, it is likely that many rely on a variation of a \(d\)-ary Heap. Dedicated networking hardware typically operates under tight memory and CPU constraints while managing large network topologies. Because \(d\)-ary Heaps are array-based—avoiding pointer overhead and improving CPU cache locality—they offer significant performance and memory advantages over pointer-heavy alternatives like Fibonacci Heaps or Red-Black Trees.
+While leading networking vendors such as Cisco, HPE, Nokia, and Arista keep their proprietary Priority Queue implementations confidential, it is likely that many rely on a variation of a $d$-ary Heap. Dedicated networking hardware typically operates under tight memory and CPU constraints while managing large network topologies. Because $d$-ary Heaps are array-based—avoiding pointer overhead and improving CPU cache locality—they offer significant performance and memory advantages over pointer-heavy alternatives like Fibonacci Heaps or Red-Black Trees.
 
 ## Binary Heap in Detail
 As mentioned earlier, the constraints placed on a Binary Heap make the data stored within the data structure ideal for storing in an array.  Considering the following Binary Heap (Min-heap),
@@ -61,7 +61,7 @@ The Binary Heap can easily be converted to an Array as follows:
 ### Maintaining the Properties of a Binary Heap
 The key to maintaining a Binary Heap data structure properties is the $\text{heapify}$ algorithm. This algorithm can be implemented either iteratively or recursively, However, the HeapSort algorithm traditionally uses recursion. 
 
-The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e..g. an add or delete operation).  Additionally, it can also be used as part of the procedure of building a new Binary Heap out of an unsorted Array.
+The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e.g. an add or delete operation).  Additionally, it can also be used as part of the procedure of building a new Binary Heap out of an unsorted Array.
 
 The $\text{heapify}$ algorithm is used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted Array into a Binary Heap data structure (initially), it is then used over and over again for the actual sorting operation.
 ### Binary Heap `heapify` Algorithm
@@ -489,7 +489,7 @@ This shows that heapSort has a $O(nlogn)$ time complexity.
 
 The Heap data structure and specifically the Binary Heap is a foundational tool in computer science.  This is due to both its structural simplicity and predictable performance. By enforcing the heap property alongside completeness and a maximum of two children per node, a Binary Heap eliminates the memory overhead of explicit node pointers and maps directly into a simpler Array data structure.
 
-Through the heapify operation, which runs in \(O(\log n)\) time proportional to the height of the tree, Binary Heaps have efficient \(O(\log n)\) insertions and extractions alongside O(1) top-level lookups. These guarantees make them an excellent choice when implementing Priority Queues, as seen in real-world network routing protocols like OSPF, as well as the foundation for the in-place \(O(n \log n)\) HeapSort algorithm. While specialized variants such as Fibonacci, Pairing, and d-ary Heaps offer advantageous trade-offs for pointer-heavy or hardware-constrained workloads, the Binary Heap remains one of the most versatile and cache-friendly data structures in software engineering.
+Through the heapify operation, which runs in $O(logn)$ time proportional to the height of the tree, Binary Heaps have efficient $(O(logn)$ insertions and extractions alongside $O(1)$ top-level lookups. These guarantees make them an excellent choice when implementing Priority Queues, as seen in real-world network routing protocols like OSPF, as well as the foundation for the in-place $O(nlogn)$ HeapSort algorithm. While specialized variants such as Fibonacci, Pairing, and d-ary Heaps offer advantageous trade-offs for pointer-heavy or hardware-constrained workloads, the Binary Heap remains one of the most versatile and cache-friendly data structures in software engineering.
 
 
 [^1]: OpenBSD Project. *OpenOSPFd (`usr.sbin/ospfd/spf.c` and `usr.sbin/ospfd/ospfe.h`)*. Defines `RB_HEAD(cand_tree, vertex)` and `cand_cmp()` using BSD `<sys/tree.h>` macros (available at https://github.com/openbsd/src).
