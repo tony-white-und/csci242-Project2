@@ -13,7 +13,7 @@ A Binary Heap data structure is a specific type of Heap which must conform to tw
     
 These constraints allow the Binary Heap to be easily represented/stored as an Array.
 
-Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) known as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
+Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) known as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop operations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
 ## The Many Types of Heaps
 While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there are many other types of Heaps which are commonly used for various applications.   The following table lists a few examples of other Heap types, but is not an exhaustive list:
 
@@ -65,7 +65,7 @@ The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap prop
 
 The $\text{heapify}$ algorithm is used by the HeapSort algorithm to not only rearrange the elements of an exiting unsorted Array into a Binary Heap data structure (initially), it is then used over and over again for the actual sorting operation.
 ### Binary Heap `heapify` Algorithm
-<u>heapifiy Algorithm (iterative Min-heap)</u>
+<u>heapify Algorithm (iterative Min-heap)</u>
 1. **Move up while smaller than the parent** Repeat while i > 0 and A[i] is smaller than its parent index $((i - 1) // 2)$:
     1. Swap A[i] with its A[parent].
     2. Update i to the parent index.
