@@ -3,7 +3,7 @@ course: CSCI242 Fall 2026
 author: Tony White
 date: 2026-12-11
 ## Introduction
-The Heap data structure is a specific type of Tree data structure (or collection of Trees) that conforms to one basic property: all children node values in the Tree must be either less than (or greater than) their parent node value.   When all children values are less that their parent values, the structure is known as a **Max-heap**.  When the inverse is true, it is known as a **Min-heap**.
+The Heap data structure is a specific type of Tree data structure (or collection of Trees) that conforms to one basic property: all children node values in the Tree must be either less than (or greater than) their parent node value.   When all children values are less than their parent values, the structure is known as a **Max-heap**.  When the inverse is true, it is known as a **Min-heap**.
 
 A Binary Heap data structure is a specific type of Heap which must conform to two additional constraints:
 1. *Fixed Child Count* - each parent node will have **at most two children**.
@@ -15,13 +15,13 @@ These constraints allow the Binary Heap to be easily represented/stored as an Ar
 
 Heaps can be used for a variety of purposes. For example, the Abstract Data Type (ADT) know as a **Priority Queue** commonly use a Binary Heap as their underlying data structure.  The reason a Binary Heap is a great choice for this ADT is  due to the $O(logn)$ time complexity for push/pop opertations and a $O(1)$ time complexity for the top-level lookup operation.   Additionally, the HeapSort sorting algorithm uses a Binary Heap data structure to accomplish the **in-place** sorting of an exiting array with $O(nlogn)$ time complexity.
 ## The Many Types of Heaps
-While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there many other types of Heaps which are commonly used for various applications.   The following table lists a few examples of other Heap types, but is not an exhaustive list:
+While this report focuses primarily on the Binary Heap data structure, it's worth mentioning that there are many other types of Heaps which are commonly used for various applications.   The following table lists a few examples of other Heap types, but is not an exhaustive list:
 
-| Name            | Description                                                                                                                                                                       |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| $d$-ary Heap    | Similar to a Binary Heap, except it increases the number of children of each parent to $d$ intead of only 2.  A Binary Heap can accurately be described as a $2\text{-ary Heap}$. |
-| Fibbonacci Heap | Maintains a collection of Heap Trees (e.g. a circular linked list of Heap Trees) and delays consolidiation of those Heap Trees until the event of a min (or max) extraction.      |
-| Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Tree.                                                                                   |
+| Name           | Description                                                                                                                                                                        |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| $d$-ary Heap   | Similar to a Binary Heap, except it increases the number of children of each parent to $d$ instead of only 2.  A Binary Heap can accurately be described as a $2\text{-ary Heap}$. |
+| Fibonacci Heap | Maintains a collection of Heap Trees (e.g. a circular linked list of Heap Trees) and delays consolidation of those Heap Trees until the event of a min (or max) extraction.        |
+| Pairing Heap   | Similar to Fibonacci Heap, except the Heap trees are stored as subtrees under one single Tree.                                                                                     |
 
 ## Real World Examples
 
