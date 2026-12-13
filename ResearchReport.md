@@ -59,7 +59,7 @@ The Binary Heap can easily be converted to an Array as follows:
 | 2   | 5   | 6   | 10  | 8   | 14  |
 
 ### Maintaining the Properties of a Binary Heap
-The key to maintaining a Binary Heap data structure properties is the $\text{heapify}$ algorithm. This algorithm can be implemented either iteratively or recursively, However, the HeapSort algorithim traditionally uses recursion. 
+The key to maintaining a Binary Heap data structure properties is the $\text{heapify}$ algorithm. This algorithm can be implemented either iteratively or recursively, However, the HeapSort algorithm traditionally uses recursion. 
 
 The purpose of the $\text{heapify}$ algorithm is to restore the Binary Heap properties to the Array after any modification of the data (e..g. an add or delete operation).  Additionally, it can also be used as part of the procedure of building a new Binary Heap out of an unsorted Array.
 
@@ -187,7 +187,7 @@ Popping the top-level element from the Binary Heap uses the following Algorithm:
 \end{algorithmic}
 \end{algorithm}
 ```
-Continuing the above example with the Binary Heap staring as:
+Continuing the above example with the Binary Heap starting as:
 ```mermaid
 flowchart TD
 1(2) --> 2 & 3
@@ -228,7 +228,7 @@ flowchart TD
 top(return 2)
 ```
 ### Binary Heap `peek` Algorithm
-Requesting the top-level element from a Binary Heap will always have a worst case time-complecity of $O(1)$.  Of course, this depends on if using a Min-heap or a Max-heap property.  For instance, in the case of a Min-heap Binary Heap, returning the value of the first element of the array, is all that's is required to return the minimum value in the heap.  This property of a Binary Heap makes it an excellent choice when picking a data type for a Priority Queue since the peek operation is often used much more often that add/delete operations. 
+Requesting the top-level element from a Binary Heap will always have a worst case time-complexity of $O(1)$.  Of course, this depends on if using a Min-heap or a Max-heap property.  For instance, in the case of a Min-heap Binary Heap, returning the value of the first element of the array, is all that is required to return the minimum value in the heap.  This property of a Binary Heap makes it an excellent choice when picking a data type for a Priority Queue since the peek operation is often used much more often than add/delete operations. 
 ```pseudo
 \begin{algorithm}
 \caption{Binary Heap peek}
@@ -244,7 +244,7 @@ Requesting the top-level element from a Binary Heap will always have a worst cas
 ```
 ## HeapSort
 
-Building off the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the unsorted array into a Binary Heap.
+Building off the Binary Heap Algorithms discussed above, HeapSort uses the same $\text{heapify}$ algorithm to sort an Array in-place.  Given an unsorted array, we can simply call $\text{heapify}$ on each node that has children to convert the unsorted array into a Binary Heap.
 ### HeapSort `buildHeap` Algorithm
 <u>buildHeap</u>
 1. Find the index of the last non-leaf node: `start = floor(length(A) / 2) - 1`.
@@ -265,7 +265,7 @@ Building off the Binary Heap Algorithms discussed above, HeapSort uses the same 
 \end{algorithm}
 ```
 
-Once the Binary Heap properties have been built with with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the top-level item and calling $\text{heapify}$ from first to that item.   At each iteration we are essentially reducing the heap size by 1 as we store the lowsest value just past the boundary of the "new" heap.
+Once the Binary Heap properties have been built with $\text{buildHeap}$, we can now use $\text{heapify}$ to sort the array by looping through the elements from the last to the first and repeatedly swapping that item with the top-level item and calling $\text{heapify}$ from first to that item.   At each iteration we are essentially reducing the heap size by 1 as we store the lowest value just past the boundary of the "new" heap.
 ### HeapSort `heapSort` Algorithm
 <u>HeapSort</u>
 1. **Call buildHeap on A**
@@ -289,7 +289,7 @@ Once the Binary Heap properties have been built with with $\text{buildHeap}$, we
 \end{algorithm}
 ```
 
-Again continuing the above example which already has the Binary Heap Min-heap poperty:
+Again continuing the above example which already has the Binary Heap Min-heap property:
 ```mermaid
 flowchart TD
 1(4) --> 2 & 3
@@ -302,7 +302,7 @@ flowchart TD
 6(14)
 ```
 
-Represented as and Array:
+Represented as an Array:
 
 | Operation                     |   0    |   1    |   2    |   3   |   4    |   5   |
 | :---------------------------- | :----: | :----: | :----: | :---: | :----: | :---: |
