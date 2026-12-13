@@ -23,7 +23,7 @@ While this report focuses primarily on the Binary Heap data structure, it's wort
 | Fibbonacci Heap | Maintains a collection of Heap Trees (e.g. a circular linked list of Heap Trees) and delays consolidiation of those Heap Trees until the event of a min (or max) extraction.      |
 | Pairing Heap    | Similar to Fibbonacci Heap, except the Heap trees are stored as subtrees under one single Tree.                                                                                   |
 
-Real World Examples
+## Real World Examples
 
 An interesting case study in the use of Heap data structures in industry practice involves examining various implementations of the OSPF (Open Shortest Path First) network routing protocol. While a Heap is not strictly required by the protocol's Shortest Path First (SPF) algorithm (Dijkstra's algorithm[^6]), the algorithm does require a **Priority Queue** Abstract Data Type (ADT). Because the properties of Heaps make them ideal candidates for this ADT, they are a common choice for the underlying data structure.
 
