@@ -177,7 +177,7 @@ Popping the top-level element from the Binary Heap uses the following Algorithm:
         \RETURN $\text{null}$
     \ENDIF
     \STATE $\text{top} = A[0]$
-    \STATE $A \leftarrow A[\text{length}(A) - 1]$
+    \STATE $A[0] \leftarrow A[\text{length}(A) - 1]$
     \STATE remove the last element from $A$
     \IF{$\text{length}(A) > 0$}
         \STATE \CALL{heapify}{$A, 0, \text{length}(A)$}
@@ -491,7 +491,7 @@ This shows that heapSort has a $O(nlogn)$ time complexity.
 
 The Heap data structure and specifically the Binary Heap is a foundational tool in computer science.  This is due to both its structural simplicity and predictable performance. By enforcing the heap property alongside completeness and a maximum of two children per node, a Binary Heap eliminates the memory overhead of explicit node pointers and maps directly into a simpler Array data structure.
 
-Through the heapify operation, which runs in $O(logn)$ time proportional to the height of the tree, Binary Heaps have efficient $(O(logn)$ insertions and extractions alongside $O(1)$ top-level lookups. These guarantees make them an excellent choice when implementing Priority Queues, as seen in real-world network routing protocols like OSPF, as well as the foundation for the in-place $O(nlogn)$ HeapSort algorithm. While specialized variants such as Fibonacci, Pairing, and d-ary Heaps offer advantageous trade-offs for pointer-heavy or hardware-constrained workloads, the Binary Heap remains one of the most versatile and cache-friendly data structures in software engineering.
+Through the heapify operation, which runs in $O(logn)$ time proportional to the height of the tree, Binary Heaps have efficient $O(logn)$ insertions and extractions alongside $O(1)$ top-level lookups. These guarantees make them an excellent choice when implementing Priority Queues, as seen in real-world network routing protocols like OSPF, as well as the foundation for the in-place $O(nlogn)$ HeapSort algorithm. While specialized variants such as Fibonacci, Pairing, and d-ary Heaps offer advantageous trade-offs for pointer-heavy or hardware-constrained workloads, the Binary Heap remains one of the most versatile and cache-friendly data structures in software engineering.
 
 
 [^1]: OpenBSD Project. *OpenOSPFd (`usr.sbin/ospfd/spf.c` and `usr.sbin/ospfd/ospfe.h`)*. Defines `RB_HEAD(cand_tree, vertex)` and `cand_cmp()` using BSD `<sys/tree.h>` macros (available at https://github.com/openbsd/src).
